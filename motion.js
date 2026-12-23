@@ -14,7 +14,8 @@
   $$(".rise, #lab .lead, .split .fade").forEach((e) => seen.observe(e));
 
   // The name starts in Arabic and turns to English. Hovering turns it back.
-  if (moving) { const name = $(".flip"); name.classList.add("arabic"); setTimeout(() => name.classList.remove("arabic"), 2600); }
+  if (document.dir === "rtl") $(".flip").classList.add("arabic");
+  else if (moving) { const name = $(".flip"); name.classList.add("arabic"); setTimeout(() => name.classList.remove("arabic"), 2600); }
 
   // Each project card plays its own transition every time it comes back into view.
   // It starts when a third of the card can be seen, and gets ready again only when the card is completely gone.
@@ -22,7 +23,7 @@
   $$(".job").forEach((e) => near.observe(e));
 
   // The line at the top and the menu follow the scroll.
-  const menu = $$(".top nav a").map((a) => [a, $(new URL(a.href).hash)]), bar = $(".progress");
+  const menu = $$(".top nav a[href*='#']").map((a) => [a, $(new URL(a.href).hash)]), bar = $(".progress");
   let waiting = false, here = null;
   function scroll() {
     waiting = false;

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Sensor Driver, Abdallah Soliman</title>
+<meta name="description" content="I wrote it from the data sheet of the sensor. The chip collects the numbers in the background, so the robot can think about something else. The balancing robot uses it.">
+<link rel="canonical" href="https://edrosoli.github.io/projects/motion-sensor-driver.html">
+<link rel="alternate" hreflang="en" href="https://edrosoli.github.io/projects/motion-sensor-driver.html"><link rel="alternate" hreflang="ar" href="https://edrosoli.github.io/ar/projects/motion-sensor-driver.html">
+<meta property="og:title" content="Motion Sensor Driver, Abdallah Soliman">
+<meta property="og:description" content="I wrote it from the data sheet of the sensor. The chip collects the numbers in the background, so the robot can think about something else. The balancing robot uses it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://edrosoli.github.io/projects/motion-sensor-driver.html">
+<meta property="og:image" content="https://edrosoli.github.io/assets/real-robot.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..750&family=Alexandria:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<meta name="theme-color" content="#0a0a0b">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js")</script>
+</head>
+<body><div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="name" href="../"><span class="flip"><span>Abdallah Soliman</span><span lang="ar" dir="rtl" aria-hidden="true">عبد الله سليمان</span></span></a>
+<nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#lab">Reports</a><a href="../#about">About</a><a href="#contact">Contact</a><a class="tongue" lang="ar" hreflang="ar" href="../ar/projects/motion-sensor-driver.html">العربية</a></nav></header>
+<main id="main"><article class="detail" style="--accent:#8fd3ff"><p><a href="../#projects">Back to projects</a></p>
+<h1 style="view-transition-name:motion-sensor-driver">Motion Sensor Driver</h1><p class="status">Tested on a computer, not on a board yet</p><p class="pitch">Lets a robot feel how it moves.</p><p>I wrote it from the data sheet of the sensor. The chip collects the numbers in the background, so the robot can think about something else. The balancing robot uses it.</p><p class="tools"><span class="chip" dir="auto">STM32</span><span class="chip" dir="auto">C</span></p>
+<figure><img src="../assets/real-board.jpg" width="1500" height="795" alt="Circuit boards inside the robot"><figcaption>A close look at my Balancing Robot, from the 3D design. It is not a photo.</figcaption></figure>
+<div class="how"><div><h2>What it does</h2><ul><li>Reads all values in one go</li><li>Refuses to calibrate while the robot moves</li><li>Frees the cable when the sensor hangs</li></ul></div><div><h2>Skills</h2><ul><li>Embedded C</li><li>Reading data sheets</li><li>Automated testing</li></ul></div></div>
+<div class="how"><div><h2>How I checked it</h2><p>All tests pass against a pretend sensor, also when it moves, refuses a setting or does not answer.</p></div><div><h2>What is missing</h2><p>A run on a real board, with the signals checked on an analyser.</p></div></div>
+
+<figure><img src="../assets/motion-sensor-driver-flow.png" width="1500" height="795" alt="The way of the data from the sensor to the robot" loading="lazy"><figcaption>From the sensor to the robot, 200 times a second</figcaption></figure></article></main>
+<footer id="contact"><h2><span class="talk"><span>Let's talk</span><span lang="ar" aria-hidden="true">يلا نتكلم</span><span lang="it" aria-hidden="true">Parliamone</span></span></h2><p class="links"><a href="mailto:abode_na200151@outlook.com">Email</a><a href="https://github.com/EdroSoli">GitHub</a><a href="https://www.linkedin.com/in/abdallah392">LinkedIn</a><a href="../assets/abdallah-soliman-cv.pdf" hreflang="en" download="Abdallah Soliman CV-EN.pdf">CV-EN</a><a href="../assets/abdallah-soliman-cv-it.pdf" hreflang="it" download="Abdallah Soliman CV-IT.pdf">CV-IT</a></p></footer>
+
+</body>
+</html>

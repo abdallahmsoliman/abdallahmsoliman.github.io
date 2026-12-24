@@ -3,15 +3,15 @@
   const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
   const moving = document.documentElement.classList.contains("js"), clamp = (v) => Math.max(0, Math.min(1, v));
 
-  // Split titles into letters, so each project can bring its name in differently.
+  // Split titles into letters, so each project can bring its name in differently. Arabic letters are joined, so Arabic words stay whole.
   if (moving) for (const h of $$(".job h3")) {
     const text = h.textContent;
     let n = 0;
     h.setAttribute("aria-label", text);
-    h.innerHTML = `<span class="title" aria-hidden="true">${text.split(" ").map((w) => `<span class="word">${[...w].map((c) => `<span class="ch" style="--c:${n++};--r:${(((n * 37) % 11) - 5) / 5}">${c}</span>`).join("")}</span>`).join(" ")}</span>`;
+    h.innerHTML = `<span class="title" aria-hidden="true">${text.split(" ").map((w) => `<span class="word">${(/[\u0600-\u06ff]/.test(w) ? [w] : [...w]).map((c) => `<span class="ch" style="--c:${n++};--r:${(((n * 37) % 11) - 5) / 5}">${c}</span>`).join("")}</span>`).join(" ")}</span>`;
   }
   const seen = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }, { threshold: 0.2 });
-  $$(".rise, #lab .lead, .split .fade").forEach((e) => seen.observe(e));
+  $$(".rise, .lead, .plan, .split .fade").forEach((e) => seen.observe(e));
 
   // The name starts in Arabic and turns to English. Hovering turns it back.
   if (document.dir === "rtl") $(".flip").classList.add("arabic");

@@ -1,0 +1,5 @@
+build/
+build-sim/
+common-stm32/deps/
+__pycache__/
+*.o

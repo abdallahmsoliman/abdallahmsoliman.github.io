@@ -88,7 +88,7 @@
   let current = null;
   function halt() { if (!current) return; const c = current; current = null; c.stop(); }
   async function run(box) {
-    const was = box.getBoundingClientRect().top; halt(); scrollBy({ top: box.getBoundingClientRect().top - was, behavior: "instant" });   // the page must not jump when another machine closes
+    const was = box.getBoundingClientRect().top; halt(); (box.closest("dialog") ?? window).scrollBy({ top: box.getBoundingClientRect().top - was, behavior: "instant" });   // the page must not jump when another machine closes
     const slug = box.dataset.run, shot = box.querySelector(".shot"), panel = box.querySelector(".try"), stage = document.createElement("span"); stage.className = "stage3"; let dead = false, m, frame = 0;
     const card = box.closest("[style]"), color = getComputedStyle(card).getPropertyValue("--accent").trim() || "#ff7a59", two = document.createElement("canvas"), x = two.getContext("2d"), plots = [], taps = [];
     current = { stop() { dead = true; cancelAnimationFrame(frame); m?.stop?.(); stage.remove(); box.classList.remove("running", "loading"); panel.hidden = true; box.querySelector(".run").focus({ preventScroll: true }); } }; const mine = current;
@@ -104,6 +104,21 @@
       if (FLAT[slug] || plots.length) { const w = b.width, h = plots.length ? Math.round(b.height * .26) : b.height; if (two.width !== Math.round(w * ratio) || two.height !== Math.round(h * ratio)) { two.width = Math.round(w * ratio); two.height = Math.round(h * ratio); two.style.height = h + "px"; } x.setTransform(ratio, 0, 0, ratio, 0, 0); x.clearRect(0, 0, w, h); plots.length ? plots.forEach((p) => p.draw(x, w, h)) : m.draw(x, w, h); } if (!FLAT[slug]) m.draw(b.width, b.height, ratio);
       if (now - said > 120) { said = now; const r = m.read(); for (const o of outs) if (r[o.dataset.read] != null) o.textContent = r[o.dataset.read]; for (const s of states) s.hidden = s.dataset.state !== r.state; } };
     frame = requestAnimationFrame(loop);
+  }
+  // The cards of the Machines section. The live ones draw themselves while they can be seen, a click opens the window.
+  const shelf = document.querySelector("#machines"), moving = document.documentElement.classList.contains("js");
+  if (shelf) {
+    const DEMO = { "path-planner": [["again", 11]], "heat-chamber": [["door", 14], ["door", 14]], "vibration-monitor": [["weight", 6], ["fix", 6]], "active-suspension": [["bump", 7]] }, live = new Map(); let frame = 0, last = 0;
+    const loop = (now) => { frame = live.size ? requestAnimationFrame(loop) : 0; const dt = Math.min(.05, (now - last) / 1000); last = now; for (const c of live.values()) c.show(dt); };
+    const watch = new IntersectionObserver((list) => { for (const { target, isIntersecting } of list) { if (isIntersecting) live.set(target, target.live); else live.delete(target); } if (moving && !frame && live.size) { last = performance.now(); frame = requestAnimationFrame(loop); } }, { rootMargin: "80px" });
+    shelf.querySelectorAll("[data-live]").forEach((card) => { const demo = DEMO[card.dataset.live]; if (!demo) return; const stage = card.querySelector(".stage"), cv = document.createElement("canvas"), x = cv.getContext("2d"), m = FLAT[card.dataset.live]({ color: getComputedStyle(card).getPropertyValue("--accent").trim(), tap() {} }); let i = 0, wait = demo[0][1] / 2; stage.classList.add("moves"); stage.append(cv);
+      card.live = { show(dt) { const w = stage.clientWidth, h = stage.clientHeight, r = Math.min(devicePixelRatio || 1, 2); if (!w) return; if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); } if ((wait -= dt) <= 0) { m.act(demo[i][0]); i = (i + 1) % demo.length; wait = demo[i][1]; } m.step(dt); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h); m.draw(x, w, h); } };
+      if (moving) watch.observe(card); else { for (let k = 0; k < 160; k++) m.step(.025); card.live.show(0); } });
+    const dialog = document.querySelector("#machine"), about = dialog.querySelector(".about"); let from = null; shelf.classList.add("ready");
+    const back = () => { halt(); if (from) { from.append(about.firstElementChild); from = null; } };
+    const tab = (d, n) => { halt(); d.querySelectorAll("[data-tab]").forEach((b, i) => b.setAttribute("aria-pressed", i === n)); d.querySelectorAll(".part").forEach((p, i) => { p.hidden = i !== n; }); };
+    shelf.querySelectorAll(".card").forEach((card) => card.querySelector("h4 button").addEventListener("click", () => { back(); from = card; const d = card.querySelector(".details"); about.append(d); dialog.setAttribute("aria-label", d.querySelector("h3").textContent); tab(d, 0); d.querySelectorAll("img[loading]").forEach((i) => { i.loading = "eager"; }); dialog.showModal(); dialog.scrollTop = 0; }));
+    dialog.addEventListener("close", () => { if (!dialog.open) back(); }); dialog.addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) tab(about.firstElementChild, +b.dataset.tab); if (e.target === dialog || e.target.closest(".close")) { back(); dialog.close(); } });
   }
   document.querySelectorAll("[data-run]").forEach((box) => { const b = box.querySelector(".run"); b.hidden = false; b.addEventListener("click", () => run(box)); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") halt(); });

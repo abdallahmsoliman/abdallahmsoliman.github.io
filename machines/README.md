@@ -1,12 +1,10 @@
 # Machines
 
-The code and the 3D designs of the eight machines on my website.
+The code and the 3D designs of the robots and machines on my website.
 
-**Run them in your browser: [abdallahmsoliman.github.io](https://abdallahmsoliman.github.io/#machines)**
+**Run them in your browser: [abdallahmsoliman.github.io](https://abdallahmsoliman.github.io/#projects)**
 
-![A robot on two wheels, made from the 3D design](pictures/robot.jpg)
-
-*This is a realistic picture of the 3D design, not a photo.*
+![A robot on two wheels, made from the 3D design](12-balancing-robot/results/cad.png)
 
 **Status:** the code, the 3D designs and the calculations are complete. **Nothing is built yet.** Every number comes from tests on a computer, an emulator or a simulation. Each folder says what is still missing.
 
@@ -15,11 +13,12 @@ The code and the 3D designs of the eight machines on my website.
 | **Balancing Robot** | Stands on two wheels and does not fall | [Robot](12-balancing-robot/), [motors](04-stm32-freertos-motor/), [motion sensor](03-stm32-mpu6050-driver/), [motor model](07-matlab-dc-motor/) |
 | **Robot Arm** | Goes to a point and holds an object | [Arm](13-robot-arm-4dof/), [gripper](10-cad-parallel-gripper/) |
 | **Path Planner** | Finds the way through a room | [Planner](02-cpp-path-planner/) |
-| **Ball on Plate** | Tilts a plate so the ball stays on it | [Plate](11-ball-on-plate/), [PID library](01-cpp-pid-library/) |
-| **Heat Chamber** | Keeps a box at one temperature | [Chamber](06-arduino-thermal-chamber/) |
+| **Heat Chamber** | Keeps a box at one temperature | [Chamber](06-arduino-thermal-chamber/), [PID library](01-cpp-pid-library/) |
 | **Vibration Monitor** | Warns before a motor breaks | [Monitor](05-arduino-vibration-monitor/) |
 | **Planetary Gearbox** | Makes a small motor five times stronger | [Gearbox](09-cad-planetary-gearbox/) |
 | **Active Suspension** | Keeps a car calm on a bad road | [Suspension](08-matlab-quarter-car/) |
+
+There is one more study, [Ball on Plate](11-ball-on-plate/). It is the next step of my university project, the ball and beam.
 
 ## Start it
 
@@ -31,6 +30,6 @@ The code and the 3D designs of the eight machines on my website.
 
 <div dir="rtl">
 
-الكود والتصاميم ثلاثية الأبعاد للآلات الثماني على موقعي. يمكنك [تشغيلها في المتصفح](https://abdallahmsoliman.github.io/ar/#machines). لم يُبنَ أي منها بعد، وكل الأرقام من اختبارات على الحاسوب.
+الكود والتصاميم ثلاثية الأبعاد للروبوتات والآلات على موقعي. يمكنك [تشغيلها في المتصفح](https://abdallahmsoliman.github.io/ar/#projects). لم يُبنَ أي منها بعد، وكل الأرقام من اختبارات على الحاسوب.
 
 </div>

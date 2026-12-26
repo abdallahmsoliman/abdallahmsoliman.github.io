@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor di vibrazioni, Abdallah Soliman</title>
+<meta name="description" content="Un piccolo sensore sta su un motore. L&#39;Arduino divide la vibrazione nelle sue parti e controlla quella legata alla rotazione. Quando un peso è fuori posto, questa parte cresce e scatta l&#39;allarme.">
+<link rel="canonical" href="https://abdallahmsoliman.github.io/it/projects/vibration-monitor.html">
+<link rel="alternate" hreflang="en" href="https://abdallahmsoliman.github.io/projects/vibration-monitor.html"><link rel="alternate" hreflang="it" href="https://abdallahmsoliman.github.io/it/projects/vibration-monitor.html"><link rel="alternate" hreflang="ar" href="https://abdallahmsoliman.github.io/ar/projects/vibration-monitor.html">
+<meta property="og:title" content="Monitor di vibrazioni, Abdallah Soliman">
+<meta property="og:description" content="Un piccolo sensore sta su un motore. L&#39;Arduino divide la vibrazione nelle sue parti e controlla quella legata alla rotazione. Quando un peso è fuori posto, questa parte cresce e scatta l&#39;allarme.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdallahmsoliman.github.io/projects/vibration-monitor.html">
+<meta property="og:image" content="https://abdallahmsoliman.github.io/assets/app-magic-static.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..750&family=Alexandria:wght@700&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" content="#0a0a0b">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js")</script>
+</head>
+<body><div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="top"><a class="name" href="../"><span class="flip"><span>Abdallah Soliman</span><span lang="ar" dir="rtl" aria-hidden="true">عبد الله سليمان</span></span></a>
+<nav aria-label="Principale"><a href="../#software">Software</a><a href="../#projects">Progetti</a><a href="../#lab">Relazioni</a><a href="../#about">Chi sono</a><a href="#contact">Contatti</a><details class="tongue"><summary aria-label="Lingua"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5.4 5.4 5.4 12.6 0 18M12 3c-5.4 5.4-5.4 12.6 0 18"/></svg><svg class="tip" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><ul><li><a lang="en" hreflang="en" href="../../projects/vibration-monitor.html">English</a></li><li><a lang="it" hreflang="it" href="../../it/projects/vibration-monitor.html" aria-current="true">Italiano</a></li><li><a lang="ar" hreflang="ar" href="../../ar/projects/vibration-monitor.html">العربية</a></li></ul></details></nav></header>
+<script>{ const d = document.querySelector(".tongue"); addEventListener("click", (e) => { if (!d.contains(e.target)) d.open = false; }); addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open) { d.open = false; d.firstElementChild.focus(); } }); }</script>
+<main id="main"><article class="detail" style="--accent:#7fe0d4"><p><a href="../#projects">Torna ai progetti</a></p>
+<h1 style="view-transition-name:vibration-monitor">Monitor di vibrazioni</h1><p class="status">Simulato, non ancora costruito</p><p class="pitch">Sente che un motore si sta ammalando prima che si rompa.</p><p>Un piccolo sensore sta su un motore. L&#39;Arduino divide la vibrazione nelle sue parti e controlla quella legata alla rotazione. Quando un peso è fuori posto, questa parte cresce e scatta l&#39;allarme.</p><div class="mine"><h2>La mia parte</h2><p>L&#39;ho progettato, programmato e provato in simulazione.</p></div><p class="tools"><span class="chip" dir="auto">Arduino</span><span class="chip" dir="auto">C++</span></p><p class="links"><a href="https://github.com/abdallahmsoliman/abdallahmsoliman.github.io/tree/main/robotics/vibration-monitor">Codice su GitHub</a></p>
+<div class="frame" data-run="vibration-monitor"><div class="stage" role="img" aria-label="Monitor di vibrazioni"><noscript><img src="../../assets/vibration-monitor-alarm.png" width="1500" height="795" alt="Vibrazione che cresce, e poi l&#39;allarme" loading="lazy"></noscript></div><div class="try" hidden><p class="hint">Metti un peso sul motore e aspetta l&#39;allarme.</p><p class="reads"><b data-state="learn" hidden>Impara che cosa è sano</b><b data-state="ok" hidden>Sano</b><b data-state="bad" hidden>Allarme</b><span>Rotazione <output data-read="freq" dir="ltr"></output></span><span>Vibrazione <output data-read="strong" dir="ltr"></output></span></p><div class="acts"><button type="button" data-act="weight">Aggiungi un peso</button><button type="button" data-act="fix">Toglilo</button></div></div></div>
+<div class="how"><div><h2>Che cosa fa</h2><ul><li>Trova da solo la velocità di rotazione</li><li>Dà l&#39;allarme dopo 0,75 secondi</li><li>Usa meno di metà della memoria di un Arduino Uno</li></ul></div><div><h2>Competenze</h2><ul><li>Elaborazione dei segnali</li><li>Programmazione Arduino</li><li>Manutenzione predittiva</li></ul></div></div>
+<div class="how"><div><h2>Come l&#39;ho verificato</h2><p>Il calcolo delle frequenze è confrontato con uno esatto al computer. Il programma completo ha girato su un Arduino simulato.</p></div><div><h2>Che cosa manca</h2><p>Una ventola vera con un piccolo peso, per regolare l&#39;allarme con dati reali.</p></div></div>
+
+<figure><img src="../../assets/vibration-monitor-alarm.png" width="1500" height="795" alt="Vibrazione che cresce, e poi l&#39;allarme" loading="lazy"><figcaption>Il peso si sposta a 7,5 secondi, e segue l&#39;allarme</figcaption></figure></article></main>
+<footer id="contact"><h2><span class="talk"><span>Parliamone</span><span lang="ar" aria-hidden="true">يلا نتكلم</span><span lang="en" aria-hidden="true">Let's talk</span></span></h2><p class="links"><a href="mailto:abode_na200151@outlook.com">Email</a><a href="https://github.com/abdallahmsoliman">GitHub</a><a href="https://www.linkedin.com/in/abdallah392">LinkedIn</a><a href="../../assets/abdallah-soliman-cv.pdf" hreflang="en" download="Abdallah Soliman CV-EN.pdf">CV-EN</a><a href="../../assets/abdallah-soliman-cv-it.pdf" hreflang="it" download="Abdallah Soliman CV-IT.pdf">CV-IT</a></p></footer>
+<script src="../../run.js" defer></script>
+</body>
+</html>

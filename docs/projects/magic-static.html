@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic Static, Abdallah Soliman</title>
+<meta name="description" content="Put a load on a bridge, a beam or a machine part. Magic Static shows where the forces go, and then what breaks first.">
+<link rel="canonical" href="https://abdallahmsoliman.github.io/projects/magic-static.html">
+<link rel="alternate" hreflang="en" href="https://abdallahmsoliman.github.io/projects/magic-static.html"><link rel="alternate" hreflang="ar" href="https://abdallahmsoliman.github.io/ar/projects/magic-static.html">
+<meta property="og:title" content="Magic Static, Abdallah Soliman">
+<meta property="og:description" content="Put a load on a bridge, a beam or a machine part. Magic Static shows where the forces go, and then what breaks first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdallahmsoliman.github.io/projects/magic-static.html">
+<meta property="og:image" content="https://abdallahmsoliman.github.io/assets/app-magic-static.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..750&family=Alexandria:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<meta name="theme-color" content="#0a0a0b">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js")</script>
+</head>
+<body><div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="name" href="../"><span class="flip"><span>Abdallah Soliman</span><span lang="ar" dir="rtl" aria-hidden="true">عبد الله سليمان</span></span></a>
+<nav aria-label="Main"><a href="../#software">Software</a><a href="../#projects">Projects</a><a href="../#lab">Reports</a><a href="../#about">About</a><a href="#contact">Contact</a><a class="tongue" lang="ar" hreflang="ar" href="../ar/projects/magic-static.html">العربية</a></nav></header>
+<main id="main"><article class="detail" style="--accent:#7cd0ec"><p><a href="../#software">Back to software</a></p>
+<h1 style="view-transition-name:magic-static">Magic Static</h1><p class="status">Working software</p><p class="pitch">For anyone who needs to know if a bridge or a machine part will hold.</p><p>Put a load on a bridge, a beam or a machine part. Magic Static shows where the forces go, and then what breaks first.</p><p class="tools"><span class="chip" dir="auto">Python</span><span class="chip" dir="auto">PySide6</span><span class="chip" dir="auto">SciPy</span><span class="chip" dir="auto">Matplotlib</span></p>
+<figure><img src="../assets/app-magic-static.png" width="1500" height="795" alt="The home screen of Magic Static with its fifteen tools"><figcaption>The home screen, with all 15 tools</figcaption></figure>
+<div class="how"><div><h2>What you can do</h2><ul><li>Find the forces in a bridge, or in your own truss</li><li>See how much a beam bends</li><li>Check for buckling, cracks and fatigue</li><li>Paste real stresses from a sensor, and get the life of the part</li><li>Check press fits and welds</li><li>See the formula behind every result</li><li>Put as many supports as you want on one beam</li><li>Count the own weight of a beam or a bridge</li><li>Save a case and open it again</li><li>Use it in English or in Arabic</li></ul></div><div><h2>Skills</h2><ul><li>Structural mechanics</li><li>Finite elements</li><li>Fatigue and fracture</li><li>Python desktop app</li><li>Automated testing</li></ul></div></div>
+<div class="how"><div><h2>How I checked it</h2><p>101 automatic tests pass. The results are compared with textbook formulas and with a second way of calculating.</p></div><div><h2>What is missing</h2><p>It is for flat structures with small movements, and the supports do not sink. The weld check follows an older Italian method, not Eurocode 3.</p></div></div>
+<div class="open"><h2>Built on open source</h2><p>I did not start from zero. These open projects and data are inside, and the rest is mine.</p><ul><li><a href="https://github.com/Gunnstein/fatpack">fatpack</a> <span class="chip">ISC</span><p>It finds the load cycles in real sensor data. With it I made a new tool: paste your data, and get the life of the part.</p></li><li><a href="https://github.com/scipy/scipy">SciPy</a> <span class="chip">BSD</span><p>It does the heavy mathematics.</p></li></ul></div>
+<figure><img src="../assets/magic-static-bridge-truss.png" width="1500" height="955" alt="Bridge truss calculator with member forces coloured by tension and compression" loading="lazy"><figcaption>Forces in a bridge</figcaption></figure><figure><img src="../assets/magic-static-crack-growth-life.png" width="1500" height="955" alt="Crack length growing with load cycles up to the wall thickness" loading="lazy"><figcaption>A crack growing until the part fails</figcaption></figure><figure><img src="../assets/magic-static-beam.png" width="1500" height="955" alt="Beam calculator with shear, moment and deflection diagrams" loading="lazy"><figcaption>How a beam bends</figcaption></figure><figure><img src="../assets/magic-static-press-fit.png" width="1500" height="955" alt="Press fit calculator with hub stresses across the radius" loading="lazy"><figcaption>Stress in a press fit</figcaption></figure><figure><img src="../assets/magic-static-real-load-history.png" width="1500" height="955" alt="A stress history and the cycles found in it" loading="lazy"><figcaption>A real load history, and the cycles that do the damage</figcaption></figure><figure><img src="../assets/magic-static-long-beam.png" width="1500" height="955" alt="One beam on three supports" loading="lazy"><figcaption>One beam on three supports</figcaption></figure><figure><img src="../assets/magic-static-arabic.png" width="1500" height="955" alt="The same app in Arabic" loading="lazy"><figcaption>Also in Arabic</figcaption></figure></article></main>
+<footer id="contact"><h2><span class="talk"><span>Let's talk</span><span lang="ar" aria-hidden="true">يلا نتكلم</span><span lang="it" aria-hidden="true">Parliamone</span></span></h2><p class="links"><a href="mailto:abode_na200151@outlook.com">Email</a><a href="https://github.com/abdallahmsoliman">GitHub</a><a href="https://www.linkedin.com/in/abdallah392">LinkedIn</a><a href="../assets/abdallah-soliman-cv.pdf" hreflang="en" download="Abdallah Soliman CV-EN.pdf">CV-EN</a><a href="../assets/abdallah-soliman-cv-it.pdf" hreflang="it" download="Abdallah Soliman CV-IT.pdf">CV-IT</a></p></footer>
+
+</body>
+</html>
